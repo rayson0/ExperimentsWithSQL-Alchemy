@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel = 'stylesheet' href = '{{url_for("static", filename="style.css")}}' type = 'text/css'>
+    </head>
+    <body>
+        {% block content %}
+          <div class = 'info_users_div'>
+          {% for user in users %}
+            <div class = 'info_user_div'>
+              <div class = 'id_user_div'>
+                <h2> {{user.id}} </h2>
+              </div>
+              <h3> Пользователь {{user.login}} </h3>
+              <p> Age: {{user.age}} </p>
+            </div>
+          {% endfor %}
+          </div>
+          <form action = '' method = 'post' id = 'add_user_form'>
+            {% if get_flashed_messages() %}
+              {% for msg in get_flashed_messages() %}
+                {{msg}}
+              {% endfor %}
+            {% endif %}
+            {{form.hidden_tag()}}
+            {% for field in form if field.name not in ('csrf_token', 'submit') %}
+            <div class = 'field_in_form'>
+              {{field.label()}}
+              {{field()}}
+            </div>
+            {% endfor %}
+            {{form.submit()}}
+          </form>
+        {% endblock %}
+    </body>
+</html>

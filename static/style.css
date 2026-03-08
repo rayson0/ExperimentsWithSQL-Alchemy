@@ -1,0 +1,29 @@
+#add_user_form {
+  padding: 1em 2em;
+  border: 2px solid black;
+  border-radius: 6px;
+}
+* {
+  padding: 0;
+  margin: 0;
+}
+.info_user_div {
+  padding: 2em;
+  border: 2px solid grey;
+  width: 300px;
+  margin: 1em;
+  position: relative;
+}
+.info_users_div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.id_user_div {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.field_in_form {
+  display: flex;
+}
